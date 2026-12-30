@@ -1,0 +1,9 @@
+$ python3 -Bu checks/independent.py
+Lower witness, 256 cells. Net volume = 0.
+A = 0.2110101268117404372220    B = 0.2110101355957257324283
+-J/(A+B) near 0.02459441216288122855121, enclosure width < 10^-23
+Upper witness, 561 knots and 626080 tangent tests.
+Maximum absolute Gram residual = 1607126664601727503, allowance = 10000000000000000000.
+Homogeneous polynomial tests = 9730 on 1946 closed bands.
+All independent integer and rational checks passed.
+Elapsed 2:12.02, maximum resident size 93004 KB, exit code 0

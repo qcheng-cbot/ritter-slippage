@@ -1,0 +1,252 @@
+$ lake env lean checks/LatticeAudit.lean
+'slippage_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slippage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slippage_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slippage_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Accelerated.cells_le' depends on axioms: [propext, Quot.sound]
+'Impact.Accelerated.exact_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Accelerated.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.grid_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Best.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.area_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Hull.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Hull.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Track.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Track.lags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Lags.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Profile.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Best.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Loss.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.Best.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.rounded_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Mesh.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slippage_error_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.grid_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.grid_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.code_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.grid_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Box.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Station.x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Station.z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Regular.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.haar_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Regular.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.moved_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.moved_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.moved_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Small.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Small.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.refine_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.Small.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.all_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.code_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Floor.series_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+slippage_error_two_sided (k : ℕ) :
+  have q := ↑(∑ i ∈ Finset.range (k + 1), Impact.Accelerated.term i);
+  have gap := ∑' (k : ℕ), ↑(Impact.Accelerated.term k) - q;
+  (1 / 10 ^ 680) ^ 3 / (2 * (4 ^ (k + 19)) ^ 2) ≤ gap ∧ gap ≤ 4 / 8 ^ k
+Impact.Ritter.grid_strict (n : ℕ) (hn : 0 < n) :
+  have δ := 1 / 10 ^ 680;
+  0 < δ ^ 3 / (2 * ↑n ^ 2) ∧
+    δ ^ 3 / (2 * ↑n ^ 2) ≤ Impact.Ritter.critical - Impact.Ritter.grid_threshold n hn ∧
+      Impact.Ritter.critical - Impact.Ritter.grid_threshold n hn ≤ 198000000000000000 / ↑n ^ (3 / 2)
+Impact.Ritter.grid_grows (n : ℕ) (hn : 0 < n) (h : 10 ^ 680 ≤ n) :
+  1 / 10 ^ 680 / (2 * ↑n ^ 2) ≤ Impact.Ritter.grid_threshold (n * 2) ⋯ - Impact.Ritter.grid_threshold n hn
+Impact.Ritter.code_strict (n M : ℕ) (hn : 0 < n) :
+  Impact.Net.table n M hn ≤ Impact.Ritter.grid_threshold n hn ∧
+    Impact.Ritter.grid_threshold n hn < Impact.Ritter.critical
+Impact.Ritter.grid_reserve (n : ℕ) (hn : 0 < n) (w : Fin n → Impact.Mix) (hw : (Impact.equal n hn).Balanced w) :
+  (1 / 10 ^ 680) ^ 3 / (2 * ↑n ^ 2) * (Impact.equal n hn).D w ≤
+    (Impact.equal n hn).J w + Impact.Ritter.critical * (Impact.equal n hn).D w
+slippage_criterion (s : ℝ) :
+  (∀ (v : ℝ → ℝ),
+      ContinuousOn v (Set.Icc 0 1) →
+        ∫ (t : ℝ) in 0..1, v t = 0 →
+          0 ≤
+            (∫ (t : ℝ) in 0..1, v t * ∫ (u : ℝ) in 0..t, (t - u) ^ (-1 / 4) * if 0 ≤ v u then √(v u) else -√(-v u)) +
+              s * ((∫ (t : ℝ) in 0..1, v t ^ 2) + ∫ (t : ℝ) in 0..1, |v t|)) ↔
+    ∑' (k : ℕ), ↑(Impact.Accelerated.term k) ≤ s
+slippage_error (k : ℕ) :
+  have q := ↑(∑ i ∈ Finset.range (k + 1), Impact.Accelerated.term i);
+  q ≤ ∑' (k : ℕ), ↑(Impact.Accelerated.term k) ∧ ∑' (k : ℕ), ↑(Impact.Accelerated.term k) ≤ q + 4 / 8 ^ k
+slippage_nonnegative (k : ℕ) : 0 ≤ Impact.Accelerated.term k
+slippage_positive : 2192 / 100000 < ∑' (k : ℕ), ↑(Impact.Accelerated.term k)
+Impact.Accelerated.cells_le (k : ℕ) : Impact.Accelerated.cells k ≤ 4 ^ (k + 19) ∧ Impact.Accelerated.cells k ≤ 16 ^ k
+Impact.Accelerated.exact_series : HasSum (fun k => ↑(Impact.Accelerated.term k)) Impact.threshold
+Impact.Accelerated.finite_test (s : ℝ) : Impact.RitterSafe s ↔ ∀ (n : ℕ), ↑(Impact.Accelerated.partialValue n) ≤ s
+Impact.Ritter.grid_convergence (n : ℕ) (hn : 0 < n) :
+  0 ≤ Impact.Ritter.critical - Impact.Ritter.grid_threshold n hn ∧
+    Impact.Ritter.critical - Impact.Ritter.grid_threshold n hn ≤ 198000000000000000 / ↑n ^ (3 / 2)
+Impact.Ritter.finite_grid (n : ℕ) (hn : 0 < n) :
+  Impact.Net.table n (16 * n ^ 7) hn ≤ Impact.Ritter.critical ∧
+    Impact.Ritter.critical ≤ Impact.Net.table n (16 * n ^ 7) hn + 198000000000000001 / ↑n ^ (3 / 2)
+Impact.Ritter.at_cut (n : ℕ) (hn : 0 < n) (s : ℝ) :
+  (0 ≤ s ∧
+      ∀ (w : Fin n → Impact.Mix),
+        (Impact.equal n hn).Balanced w → 0 ≤ (Impact.equal n hn).J w + s * (Impact.equal n hn).D w) ↔
+    Impact.Ritter.grid_threshold n hn ≤ s
+'slippage_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slippage_detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Detail.exact_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Detail.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Detail.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Detail.term_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.pressure_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.basic_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Gauge.hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Gauge.tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Tension.chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Tension.oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Tension.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.aux_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.strip_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.credit_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.finite_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Tension.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Rates.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Rates.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.prices_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.PulseLaw.haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.Density.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.log_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.second_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.limit_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.final_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.weighted_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.grid_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Weave.table_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+slippage_pair (n : ℕ) (hn : 0 < n) :
+  have s := ∑' (k : ℕ), ↑(Impact.Detail.term k);
+  have q := Impact.Ritter.grid_threshold n hn;
+  have r := Impact.Net.table n (16 * n ^ 7) hn;
+  have c := (1 / 10 ^ 680) ^ 3 / 2;
+  c / ↑n ^ 2 ≤ s - q ∧
+    s - q ≤ 4 * 10 ^ 33 / ↑n ^ (7 / 4) ∧ 0 ≤ q - r ∧ q - r ≤ 2 / ↑n ^ 2 ∧ s - r ≤ 5 * 10 ^ 33 / ↑n ^ (7 / 4)
+slippage_detail (s : ℝ) :
+  (∀ (v : ℝ → ℝ),
+      ContinuousOn v (Set.Icc 0 1) →
+        ∫ (t : ℝ) in 0..1, v t = 0 →
+          0 ≤
+            (∫ (t : ℝ) in 0..1, v t * ∫ (u : ℝ) in 0..t, (t - u) ^ (-1 / 4) * if 0 ≤ v u then √(v u) else -√(-v u)) +
+              s * ((∫ (t : ℝ) in 0..1, v t ^ 2) + ∫ (t : ℝ) in 0..1, |v t|)) ↔
+    ∑' (k : ℕ), ↑(Impact.Detail.term k) ≤ s
+Impact.Detail.exact_series : HasSum (fun k => ↑(Impact.Detail.term k)) Impact.threshold
+Impact.Detail.gap (k : ℕ) :
+  have s := ∑' (k : ℕ), ↑(Impact.Detail.term k);
+  have x := ↑(∑ i ∈ Finset.range (k + 1), Impact.Detail.term i);
+  0 < s - x ∧ s - x ≤ (5 * 10 ^ 33 + 1) / 128 ^ k
+Impact.Detail.finite_test (s : ℝ) : Impact.RitterSafe s ↔ ∀ (n : ℕ), ↑(Impact.Detail.partialValue n) ≤ s
+Impact.Detail.term_nn (k : ℕ) : 0 ≤ ↑(Impact.Detail.term k)
+Impact.Weave.pressure_both {x z y w p q δ : ℝ} (hx : Impact.Mesh.Hull p q δ x z) (hy : Impact.Mesh.Hull p q δ y w)
+  (hd : 0 ≤ δ) : |x - y| ^ 2 + |z - w| ^ 3 ≤ 104 * ((x - y) * (z - w)) + 50000000 * δ
+Impact.Weave.basic_gauge {m : ℝ → Impact.Mix} {h : ℝ} {n : ℕ} (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) :
+  Impact.Weave.Controls m h (3600 * ↑n * Impact.Phase.rad h)
+Impact.Weave.Gauge.hulls {m : ℝ → Impact.Mix} {h M : ℝ} {n : ℕ} {b : ℝ → ℝ} {i j : ℤ} (hb : Impact.Weave.Gauge m h M b)
+  (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) (hi : 0 ≤ i) (hij : i ≤ j) (hj : j < ↑n) :
+  ∃ y q,
+    ∀ (k : ℤ),
+      i ≤ k →
+        k ≤ j →
+          Impact.Mesh.Hull y q (b (Impact.Weave.mark h (j + 1)) - b (Impact.Weave.mark h i))
+            (Impact.Mesh.sample (Impact.Relax.X m) h 0 k) (Impact.Mesh.sample (Impact.Relax.Z m) h 0 k)
+Impact.Weave.Gauge.tension {m : ℝ → Impact.Mix} {h M : ℝ} {n : ℕ} {b : ℝ → ℝ} (hb : Impact.Weave.Gauge m h M b)
+  (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) :
+  Impact.Weave.Tension n h (4 * Impact.Mesh.scale * M) (Impact.Mesh.sample (Impact.Relax.X m) h 0)
+    (Impact.Mesh.sample (Impact.Relax.Z m) h 0)
+Impact.Weave.Tension.chords {h D : ℝ} {n : ℕ} {j : ℤ} {x z : ℤ → ℝ} (ht : Impact.Weave.Tension n h D x z) (hj : 0 ≤ j) :
+  h * Impact.Weave.volumePower n x z j + 104 * Impact.Weave.evenPart (Impact.Mesh.corr h x z) j ≤ ↑j * (h * D)
+Impact.Weave.Tension.oddPart {h D : ℝ} {n : ℕ} {j k : ℤ} {x z : ℤ → ℝ} (ht : Impact.Weave.Tension n h D x z)
+  (hj : 0 ≤ j) (hk : 0 ≤ k) :
+  |Impact.Weave.oddPart (Impact.Mesh.corr h x z) j + Impact.Weave.oddPart (Impact.Mesh.corr h x z) k -
+        Impact.Weave.oddPart (Impact.Mesh.corr h x z) (j + k)| ≤
+    ↑(j + k) * (h * D)
+Impact.Weave.Tension.excess {h D : ℝ} {n a : ℕ} {j : ℤ} {x z : ℤ → ℝ} (ht : Impact.Weave.Tension n h D x z) (hj : 1 ≤ j)
+  (hu : j ≤ 2 ^ a) : |Impact.Weave.excess (Impact.Mesh.corr h x z) j| ≤ 2 * ↑(Impact.Weave.credit a j) * (h * D)
+Impact.Weave.aux_shrink (a : ℕ) : Impact.Mesh.aux (2 ^ a) ≤ (6 / 7) ^ a
+Impact.Weave.strip_sum {m u : ℤ} (hm : 1 ≤ m) (hu : m ≤ u) :
+  Impact.Weave.strip m u =
+    Impact.Mesh.aux m - Impact.Mesh.aux u - (↑u - ↑m) * (Impact.Mesh.aux u - Impact.Mesh.aux (u + 1))
+Impact.Weave.credit_total (a : ℕ) (u : ℤ) : ∑ j ∈ Finset.Icc 2 u, ↑(Impact.Weave.credit a j) * Impact.Mesh.diff j ≤ 7
+Impact.Weave.finite_decomp {N : ℕ} (hn : 1 ≤ N) (R : ℤ → ℝ) :
+  2 * ∑ j ∈ Finset.Icc (-1) ↑N, Impact.Mesh.diff j * R j =
+    (Impact.Mesh.diff 1 + Impact.Mesh.diff (-1)) * Impact.Weave.evenPart R 1 + Impact.Weave.residual R N -
+        Impact.Weave.tailWeight N * Impact.Weave.oddPart R 1 -
+      2 * (Impact.Mesh.aux ↑N - Impact.Mesh.aux (↑N + 1)) * R 0
+Impact.Weave.Tension.merge {n : ℕ} {h D : ℝ} {x z : ℤ → ℝ} (ht : Impact.Weave.Tension n h D x z) :
+  5200 *
+        (Impact.Mesh.bill (2 * h) (Impact.Mesh.pair x 0) (Impact.Mesh.pair z 0) +
+            Impact.Mesh.bill (2 * h) (Impact.Mesh.pair x (-1)) (Impact.Mesh.pair z (-1)) -
+          2 * Impact.Mesh.bill h x z) +
+      h * Impact.Phase.rad h * Impact.Weave.volumePower n x z 1 ≤
+    200000 * (h * Impact.Phase.rad h) * D
+Impact.Weave.combined {n : ℕ} {h M : ℝ} {m : ℝ → Impact.Mix} (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h)
+  (hc : Impact.Weave.Controls m (h / 2) M) :
+  5200 * (Impact.Weave.err m h - 2 * Impact.Weave.err m (h / 2)) +
+      h / 2 * Impact.Phase.rad (h / 2) * Impact.Weave.variation m (2 * n) (h / 2) ≤
+    10 ^ 18 * (h / 2 * Impact.Phase.rad (h / 2)) * M
+Impact.Weave.Rates.error {n : ℕ} {h : ℝ} {m : ℝ → Impact.Mix} {U : ℕ → ℝ} (hu : Impact.Weave.Rates m U)
+  (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) : Impact.Weave.err m h ≤ Impact.Weave.cap U n h
+Impact.Weave.Rates.variation {n : ℕ} {h : ℝ} {m : ℝ → Impact.Mix} {U : ℕ → ℝ} (hu : Impact.Weave.Rates m U)
+  (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) :
+  Impact.Weave.variation m (2 * n) (h / 2) ≤ 2 * 10 ^ 19 * U (2 * n)
+Impact.Weave.prices_unit {f : ℝ → ℝ} {h t : ℝ} {n : ℕ} (hf : Impact.Relax.Field 1200 f) (hn : Impact.Mesh.Step n h)
+  (ht : t ∈ Set.Icc 0 1) :
+  have p := Impact.equal n ⋯;
+  |Impact.Strict.past f t - Impact.Mesh.before p (Impact.Mesh.read p f) t| ≤ 14400 * Impact.Phase.rad h ∧
+    |Impact.Strict.future f t - Impact.Mesh.after p (Impact.Mesh.read p f) t| ≤ 14400 * Impact.Phase.rad h
+Impact.Weave.PulseLaw.haar {K : ℝ → ℝ → ℝ → ℝ} (hk : Impact.Weave.PulseLaw K) (f : ℝ → ℝ) (n : ℕ) (h t : ℝ) :
+  Impact.Weave.frame K f (2 * n) (h / 2) t - Impact.Weave.frame K f n h t =
+    ∑ i ∈ Finset.range n, Impact.Weave.layer K f (h / 2) i t
+Impact.Weave.loads {m : ℝ → Impact.Mix} {n : ℕ} {h T : ℝ} (hm : Impact.Mesh.Best m) {U : ℕ → ℝ}
+  (hu : Impact.Weave.Rates m U) (hn : Impact.Mesh.Step n h) (ht : 0 < T)
+  (hsmall : 2 * 10 ^ 23 * Impact.Weave.root4 (h / 2) * U (2 * n) ≤ T ^ 3) :
+  Impact.Weave.load (Impact.Relax.X m) n (h / 2) + Impact.Weave.load (Impact.Relax.Z m) n (h / 2) ≤ 4 * T
+Impact.Weave.Density.counts {M : ℝ} {f : ℝ → ℝ} (hf : Impact.Weave.Density f M) : ∃ b, Impact.Weave.Counts f b M
+Impact.Weave.log_rates {m : ℝ → Impact.Mix} (hm : Impact.Mesh.Best m) : Impact.Weave.Rates m Impact.Weave.budgetLog
+Impact.Weave.second_pass {m : ℝ → Impact.Mix} (hm : Impact.Mesh.Best m) (k : ℕ) :
+  Impact.Weave.load (Impact.Relax.X m) (2 ^ k) (Impact.Weave.dy k / 2) +
+      Impact.Weave.load (Impact.Relax.Z m) (2 ^ k) (Impact.Weave.dy k / 2) ≤
+    Impact.Weave.fee k
+Impact.Weave.limit_density {f : ℝ → ℝ} {F₀ : ℕ → ℝ → ℝ} {M : ℝ} (h0 : Impact.Weave.Density (F₀ 0) M)
+  (hd : ∀ (k : ℕ), Impact.Weave.Density (fun t => F₀ (k + 1) t - F₀ k t) (Impact.Weave.fee k))
+  (hc : ∀ t ∈ Set.Icc 0 1, Filter.Tendsto (fun k => F₀ k t) Filter.atTop (nhds (f t))) :
+  Impact.Weave.Density f (M + 4 * 10 ^ 14)
+Impact.Weave.densities {m : ℝ → Impact.Mix} (hm : Impact.Mesh.Best m) :
+  Impact.Weave.Density (Impact.Strict.past (Impact.Relax.Z m)) (5 * 10 ^ 14) ∧
+    Impact.Weave.Density (Impact.Strict.future (Impact.Relax.X m)) (5 * 10 ^ 14)
+Impact.Weave.final_rates {m : ℝ → Impact.Mix} (hm : Impact.Mesh.Best m) : Impact.Weave.Rates m fun x => 2 * 10 ^ 15
+Impact.Weave.accuracy {m : ℝ → Impact.Mix} {n : ℕ} {h : ℝ} (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) :
+  0 ≤ Impact.Weave.err m h ∧ Impact.Weave.err m h ≤ 2 * 10 ^ 30 * h * Impact.Phase.rad h
+Impact.Weave.changes {m : ℝ → Impact.Mix} {n : ℕ} {h : ℝ} (hm : Impact.Mesh.Best m) (hn : Impact.Mesh.Step n h) :
+  Impact.Weave.variation m (2 * n) (h / 2) ≤ 4 * 10 ^ 34
+Impact.Weave.weighted_fee {ι : Type} [Fintype ι] {p : Impact.Grid ι} {w u : ι → Impact.Mix} {δ : ℝ} (hδ : 0 ≤ δ)
+  (hz : ∀ (i : ι), |(u i).z| ≤ 1) (dx : ∀ (i : ι), |(u i).x - (w i).x| ≤ 2 * δ ^ 2)
+  (dz : ∀ (i : ι), |(u i).z - (w i).z| ≤ 2 * δ) :
+  Impact.Tiles.J p u - Impact.Tiles.J p w ≤ 2 * δ ^ 2 + 8 / 3 * δ * Impact.Tiles.B p w
+Impact.Weave.rounding {n : ℕ} (hn : 0 < n) :
+  Impact.Ritter.grid_threshold n hn ≤ Impact.Net.sample n hn + 2 * (1 / ↑n) ^ 2
+Impact.Weave.grid_rates {n : ℕ} (hn : 0 < n) :
+  Impact.Floor.tiny ^ 3 / (2 * ↑n ^ 2) ≤ Impact.threshold - Impact.Ritter.grid_threshold n hn ∧
+    Impact.threshold - Impact.Ritter.grid_threshold n hn ≤ 4 * 10 ^ 33 / ↑n ^ (7 / 4)
+Impact.Weave.table_rates {n : ℕ} (hn : 0 < n) :
+  Impact.Floor.tiny ^ 3 / (2 * ↑n ^ 2) ≤ Impact.threshold - Impact.Net.sample n hn ∧
+    Impact.threshold - Impact.Net.sample n hn ≤ 5 * 10 ^ 33 / ↑n ^ (7 / 4)
+Elapsed 1:37.76, maximum resident size 3754768 KB, exit code 0

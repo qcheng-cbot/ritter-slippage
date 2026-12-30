@@ -1,0 +1,8 @@
+$ python3 -Bu checks/detail.py
+4182 cost identities for bisections including odd lags passed.
+405 positive-part sums and 35 intervals for the total credit passed.
+27 terminal weights passed.
+132 symbolic decompositions and 2664 oriented triangle sums passed.
+504 symbolic comparisons of the Haar expansion passed.
+256 dyadic charges and series errors passed.
+Elapsed 0:01.08, maximum resident size 15272 KB, exit code 0

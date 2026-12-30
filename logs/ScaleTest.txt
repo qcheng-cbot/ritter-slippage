@@ -1,0 +1,9 @@
+$ lake env lean checks/ScaleTest.lean
+(mkRat 1229730859127523 50000000000000000, mkRat 621 25000)
+(mkRat 1229730859127523 50000000000000000, mkRat 621 25000)
+Impact.Horizon.Verdict.negative
+Impact.Horizon.Verdict.unresolved
+Impact.Horizon.Verdict.safe
+Impact.Horizon.Verdict.safe
+Impact.Horizon.Verdict.invalid
+Elapsed 0:06.12, maximum resident size 3857316 KB, exit code 0

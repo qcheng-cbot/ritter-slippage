@@ -1,0 +1,6 @@
+$ python3 -Bu checks/fine.py
+Net 0. A = 0.2110102437407197954642031056663. B = 0.2110102468450761230401519753875.
+524800 jump pairs. Maximum duration 627821/100000000.
+Score near 0.02459460426241006180163581246250. Exact enclosure width below 1e-26.
+Independent 1,024-cell score check passed.
+Elapsed 0:02.86, maximum resident size 14572 KB, exit code 0

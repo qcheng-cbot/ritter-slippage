@@ -1,0 +1,22 @@
+$ python3 -Bu checks/radial.py
+Guard charts 10206
+Tail charts 68641 maximum budget fraction 515613080038083989194457/601260600000000000000000
+All 3097 rectangles verified by exact squared distances.
+Verified 10 disk budgets and all their charts.
+Verified 20 disk budgets and all their charts.
+Verified 30 disk budgets and all their charts.
+Verified 40 disk budgets and all their charts.
+Verified 50 disk budgets and all their charts.
+Verified 60 disk budgets and all their charts.
+Verified 70 disk budgets and all their charts.
+Verified 80 disk budgets and all their charts.
+Verified 90 disk budgets and all their charts.
+Verified 100 disk budgets and all their charts.
+Verified 110 disk budgets and all their charts.
+Verified 120 disk budgets and all their charts.
+Verified 130 disk budgets and all their charts.
+Largest fraction of disk budget spent 333250711116275035840296255087098667669/333250711116275035840296875000000000000
+298452 families and 1079605 disk charts.
+All charts 1158452 {'zero leading term': 69979, 'positive discriminant': 449508, 'A or F, Q': 81440, 'A or F, B': 338892, 'negative discriminant': 218633}
+All exact radial checks passed.
+Elapsed 1:46.99, maximum resident size 221916 KB, exit code 0

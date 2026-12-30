@@ -1,0 +1,8 @@
+$ lake env lean checks/Evaluate.lean
+Series.term 0 = 0
+Numeric.algorithm 2 1 10000 = 12833367782183832037/1478320312500000000000
+Numeric.algorithm 2 2 10000 = 9439567616033/748671875000000
+Fast.estimate 0 = 0
+One cell with totals (1,1) and M=1 keeps 12 of 16 letters.
+One cell with M=1 and sixteen cells with M=0 have scores 0, 0.
+Elapsed 0:14.74, maximum resident size 2608136 KB, exit code 0

@@ -1,0 +1,10 @@
+$ python3 -Bu checks/transfer.py
+k = 0 rounded-up log2 of the unsimplified budget = 2643
+k = 1 rounded-up log2 of the unsimplified budget = 40254
+k = 2 rounded-up log2 of the unsimplified budget = 161858
+k = 3 rounded-up log2 of the unsimplified budget = 416582
+k = 4 rounded-up log2 of the unsimplified budget = 853578
+k = 5 rounded-up log2 of the unsimplified budget = 1521998
+4390 distinct corners checked, 1960 rectangle tests.
+All compression and count stress tests passed.
+Elapsed 0:04.77, maximum resident size 12812 KB, exit code 0

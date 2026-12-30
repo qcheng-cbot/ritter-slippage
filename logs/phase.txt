@@ -1,0 +1,6 @@
+$ python3 -Bu checks/phase.py
+315 exact two-minimum problems. Nearest share above the barrier by 3.17340e-42.
+975 weighted second differences, peak ratio 1 with allowance 2.
+441 exact doubling identities, including shifts past the full support.
+All interior checks passed.
+Elapsed 0:00.19, maximum resident size 12800 KB, exit code 0

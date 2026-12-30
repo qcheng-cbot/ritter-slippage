@@ -1,0 +1,34 @@
+$ python3 -Bu checks/envelopes.py
+0 peak residual 6030828308117695941 out of 10000000000000000000 minimum integer slack 3840429325181067700
+Sheet 0 passed on 560 panels.
+a peak residual 2908397035553703768 out of 10000000000000000000 minimum integer slack 2319034849142701117
+Sheet a passed on 560 panels.
+b peak residual 1792604534613686207 out of 10000000000000000000 minimum integer slack 1566312669902335773
+Sheet b passed on 560 panels.
+c peak residual 1902625395087595038 out of 10000000000000000000 minimum integer slack 7780351095634701898
+Sheet c passed on 560 panels.
+d peak residual 3308123845625291213 out of 10000000000000000000 minimum integer slack 4575417949942640346
+Sheet d passed on 560 panels.
+e peak residual 1965234249749924559 out of 10000000000000000000 minimum integer slack 54449678400725264
+Sheet e passed on 560 panels.
+f peak residual 1216363309417026915 out of 10000000000000000000 minimum integer slack 6598556931334832952
+Sheet f passed on 560 panels.
+h peak residual 3697249286165957751 out of 10000000000000000000 minimum integer slack 2762154036518052400
+Sheet h passed on 560 panels.
+i peak residual 3159891643731107756 out of 10000000000000000000 minimum integer slack 1320234203291360733
+Sheet i passed on 560 panels.
+j peak residual 2317340492902981442 out of 10000000000000000000 minimum integer slack 4455824384431227625
+Sheet j passed on 560 panels.
+k peak residual 3559102083802628559 out of 10000000000000000000 minimum integer slack 800420143933060157
+Sheet k passed on 560 panels.
+l peak residual 2459727991201688573 out of 10000000000000000000 minimum integer slack 6625458905155002586
+Sheet l passed on 560 panels.
+m peak residual 3065166676481345529 out of 10000000000000000000 minimum integer slack 1292542933042386646
+Sheet m passed on 560 panels.
+n peak residual 2201872539521127782 out of 10000000000000000000 minimum integer slack 6232095232618993901
+Sheet n passed on 560 panels.
+o peak residual 991522071323035481 out of 10000000000000000000 minimum integer slack 4871152798186560602
+Sheet o passed on 560 panels.
+Normalization loss and rational margins passed.
+All time and matrix checks passed.
+Elapsed 11:55:23, maximum resident size 232308 KB, exit code 0

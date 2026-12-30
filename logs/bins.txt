@@ -1,0 +1,6 @@
+$ python3 -Bu checks/bins.py
+26460 exact clipped detector trials, 401 fail without the penalty
+800 rational target pairs and the excluded boundary pair
+1200 fee tests, 626 strictly inside
+All ordinary-bin checks passed.
+Elapsed 0:01.33, maximum resident size 12016 KB, exit code 0

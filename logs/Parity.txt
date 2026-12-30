@@ -1,0 +1,3 @@
+$ lake env lean checks/Parity.lean
+3500 rational product tests passed.
+Elapsed 0:03.67, maximum resident size 3826288 KB, exit code 0

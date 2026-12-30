@@ -1,0 +1,7 @@
+$ python3 -Bu checks/grid.py
+2065 exact split-kernel checks and 1600 rational two-cell perturbations passed.
+Suffix count checked at and between nodes up to n = 59.
+2067 lag identities and 15 tail checks passed. D(1) is strictly negative.
+84 tests of both alignments, lag cancellation, conservation and clipping passed.
+200 rational checks of the cell schedule passed.
+Elapsed 0:02.02, maximum resident size 18920 KB, exit code 0

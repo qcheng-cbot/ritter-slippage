@@ -1,0 +1,4 @@
+$ python3 -Bu checks/windows.py
+150 profiles, 676 exact radical coefficients.
+All window checks passed.
+Elapsed 0:01.19, maximum resident size 11712 KB, exit code 0

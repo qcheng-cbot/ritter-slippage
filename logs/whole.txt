@@ -1,0 +1,6 @@
+$ python3 -Bu checks/whole.py
+Sturm chain lengths [11, 5, 5, 5] with no roots in the specified intervals.
+4002 exact evaluations, both cutoff passes and the excluded equality case passed.
+96 Cholesky tests passed. Smallest pivot relative to a diagonal 0.2838641
+All whole-day checks passed.
+Elapsed 0:00.86, maximum resident size 12832 KB, exit code 0

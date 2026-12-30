@@ -1,0 +1,4 @@
+$ python3 -B checks/quote.py --test
+3500 matching input cases for Parity.lean passed.
+500 positive scalings, 3500 product tests and cost identities passed.
+Elapsed 0:00.24, maximum resident size 11772 KB, exit code 0

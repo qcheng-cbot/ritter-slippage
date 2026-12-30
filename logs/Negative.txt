@@ -1,0 +1,2 @@
+$ lake env lean checks/Negative.lean
+Elapsed 0:11.06, maximum resident size 3226228 KB, exit code 0

@@ -1,0 +1,5 @@
+$ python3 -Bu checks/clock.py
+99 time changes, largest numerical derivative discrepancy 4.725e-36
+2142 exact terminal comparisons
+All time-change checks passed.
+Elapsed 0:00.68, maximum resident size 12744 KB, exit code 0

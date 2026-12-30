@@ -1,0 +1,2 @@
+$ lake env lean checks/Usage.lean
+Elapsed 0:04.85, maximum resident size 3817484 KB, exit code 0

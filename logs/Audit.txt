@@ -1,0 +1,514 @@
+$ lake env lean checks/Audit.lean
+'Impact.Ritter.finite_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.FiniteRate.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.FiniteRate.triangle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.FiniteRate.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.FiniteRate.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.FiniteRate.Scaled.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.ordinary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Choice.stock_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Moving.Held.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Moving.Held.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Moving.Flag.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Moving.Law.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Moving.Flag.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Choice.necessary :
+  (∃ m,
+      Relax.Schedule (√512) m ∧
+        1 / 4000 ≤ Relax.B m ∧ Relax.A m = Relax.B m ∧ Relax.I m + threshold * (Relax.A m + Relax.B m) = 0) ∧
+    ∀ {M : ℝ} {m : ℝ → Mix},
+      Relax.Schedule M m →
+        0 < Relax.B m →
+          Relax.I m + threshold * (Relax.A m + Relax.B m) = 0 →
+            (∃ c, Choice.Turn (Relax.X m) c) ∧
+              ∀ (c : ℝ), Choice.Turn (Relax.X m) c → ∀ (r : ℝ), 0 < r → 0 < Relax.μ (Choice.mixedSet m c r)
+Impact.Ritter.finite_exact (s : ℝ) : (∀ (v : ℝ → ℝ), FiniteRate.trips v → 0 ≤ Ritter.cost v s) ↔ Ritter.critical ≤ s
+Impact.Ritter.finite_zero {v : ℝ → ℝ} (hv : FiniteRate.trips v) {s : ℝ} (hs : Ritter.critical ≤ s) :
+  Ritter.cost v s = 0 ↔ v =ᶠ[ae Relax.μ] 0
+Impact.Ritter.finite_sup : IsLUB FiniteRate.quotients (2 * Ritter.critical) ∧ 2 * Ritter.critical ∉ FiniteRate.quotients
+Impact.FiniteRate.unequal {v : ℝ → ℝ} {η σ : ℝ} (hη : 0 < η) (hσ : 0 < σ) (hs : threshold ^ 2 ≤ η * σ)
+  (hv : FiniteRate.Sq v) (hb : ∫ (t : ℝ) in 0..1, v t = 0) (hn : ¬v =ᶠ[ae Relax.μ] 0) :
+  0 < triangle v + η * Ritter.A v + σ * Ritter.B v
+'Impact.Fast.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.Taylor.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.matrix_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.DP.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.Channel.Spec.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.estimate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fast.quasi_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.bounded_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.safety_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.bounded_search (k : ℕ) :
+  ↑(Fast.estimate k) ≤ Ritter.critical ∧
+    Ritter.critical ≤ ↑(Fast.estimate k) + 4 / 8 ^ k ∧ Fast.work k (Net.size (Fast.N k)) ≤ 2 ^ (8192 * (k + 1) ^ 3)
+Impact.Ritter.safety_codes (s : ℝ) :
+  (∀ (v : ℝ → ℝ), Ritter.trip v → 0 ≤ Ritter.cost v s) ↔ ∀ (k : ℕ), ↑(Fast.estimate k) ≤ s
+Impact.Fast.work_bound (k M : ℕ) : Fast.work k M ≤ Fast.budget k M
+'Impact.Numeric.Scan.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Numeric.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Tiles.finite_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.fine_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.short_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.fine_margin :
+  Ritter.trip Witness.finePath ∧ Ritter.cost Witness.finePath (24594412 / 1000000000) < -(16 / 10000000000000)
+Impact.Ritter.short_margin :
+  Ritter.trip Witness.shortPath ∧ Ritter.cost Witness.shortPath (24 / 1000) < -(24 / 10000000)
+'Impact.Ritter.fine_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.short_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.fine_path : Ritter.trip Witness.finePath ∧ Ritter.cost Witness.finePath (24594412 / 1000000000) < 0
+Impact.Ritter.short_path : Ritter.trip Witness.shortPath ∧ Ritter.cost Witness.shortPath (24 / 1000) < 0
+'Impact.Ritter.speed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.flat_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.strict_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Illustration.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.table_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.table_enclosure : 2459441216 / 100000000000 < Ritter.critical ∧ Ritter.critical ≤ 2484 / 100000
+'Impact.Ritter.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.strict_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Series.exact_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Series.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Series.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Numeric.algorithm_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Witness.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.exact (s : ℝ) : (∀ (v : ℝ → ℝ), Ritter.trip v → 0 ≤ Ritter.cost v s) ↔ Ritter.critical ≤ s
+Impact.Ritter.xi : sSup Ritter.quotients = 2 * ∑' (k : ℕ), ↑(Series.term k)
+Impact.Ritter.unequal {η σ : ℝ} (hη : 0 < η) (hσ : 0 < σ) : Ritter.permitted η σ ↔ Ritter.critical ^ 2 ≤ η * σ
+Impact.Ritter.enclosure : 24594412 / 1000000000 < Ritter.critical ∧ Ritter.critical ≤ 2484 / 100000
+Impact.Series.tail (k : ℕ) :
+  0 ≤ threshold - ↑(Series.partialValue (k + 1)) ∧ threshold - ↑(Series.partialValue (k + 1)) ≤ 4 * (1 / 8) ^ k
+Impact.Ritter.improve {v : ℝ → ℝ} (h : Ritter.trip v) (hn : Ritter.nonzero v) {s ε : ℝ} (hs : 0 ≤ s) (hε : 0 < ε) :
+  ∃ u, Ritter.trip u ∧ (∀ t ∈ Icc 0 1, |u t - v t| < ε) ∧ Ritter.cost u s < Ritter.cost v s
+Impact.Ritter.nonattainment : sSup Ritter.quotients ∉ Ritter.quotients
+(mkRat 2459460426199 100000000000000, mkRat 621 25000)
+mkRat 141421 100000
+mkRat 0 1
+'Impact.Relax.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Relax.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Relax.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Relax.Schedule.scale_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Relax.maximum : IsGreatest (Relax.scores √512) (sSup Ritter.quotients)
+Impact.Relax.attained :
+  ∃ m,
+    Relax.Schedule (√512) m ∧
+      1 / 4000 ≤ Relax.B m ∧ Relax.A m = Relax.B m ∧ Relax.I m + threshold * (Relax.A m + Relax.B m) = 0
+Impact.Relax.capped {s : ℝ} (ht : s < threshold) : ∃ v, Relax.Limited v ∧ Strict.value v s < 0
+'Impact.Clock.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Clock.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Clock.torque_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Clock.Anchor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.terminal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.cusp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Clock.conservation {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m) (hb : 0 < Relax.B m)
+  (hz : Relax.I m + threshold * (Relax.A m + Relax.B m) = 0) :
+  ∃ L,
+    Clock.Proper m L ∧
+      (∀ t ∈ Icc 0 1,
+          IsLeast (range (Choice.H (Strict.past (Relax.Z m) t + L) (Strict.future (Relax.X m) t)))
+            ((Clock.flux m t + 3 * Relax.I m) / 4)) ∧
+        |Strict.past (Relax.Z m) 1 + L| = threshold * (1 + √(6 * Relax.B m))
+Impact.Clock.terminal {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m) (hb : 0 < Relax.B m)
+  (hz : Relax.I m + threshold * (Relax.A m + Relax.B m) = 0) :
+  ∃ r δ C f,
+    r ≠ 0 ∧
+      2 * r ^ 4 = 3 * Relax.B m ∧
+        0 < δ ∧
+          δ ≤ 1 / 2 ∧
+            0 < C ∧
+              ContinuousOn f (Icc (1 - δ) 1) ∧
+                f 1 = r ∧
+                  (∀ᵐ (t : ℝ) ∂Relax.μ,
+                      t ∈ Icc (1 - δ) 1 →
+                        Clock.Single (m t) ∧ Relax.Z m t = f t ∧ Relax.X m t = Choice.billRate (f t)) ∧
+                    (∀ t ∈ Icc (1 - δ) 1,
+                        0 < r * f t ∧
+                          |Choice.billRate (f t) - Choice.billRate r + r / (3 * threshold) * (1 - t) ^ (3 / 4)| ≤
+                            C * (1 - t)) ∧
+                      Filter.Tendsto (fun t => (Choice.billRate r - Choice.billRate (f t)) / (1 - t) ^ (3 / 4))
+                          (nhdsWithin 1 (Iio 1)) (nhds (r / (3 * threshold))) ∧
+                        Filter.Tendsto (fun t => (|r| - |f t|) / (1 - t) ^ (3 / 4)) (nhdsWithin 1 (Iio 1))
+                          (nhds (1 / (6 * threshold)))
+Impact.Ritter.terminal_profile :
+  ∃ m δ z,
+    Relax.Schedule (√512) m ∧
+      1 / 4000 ≤ Relax.B m ∧
+        Relax.I m + Ritter.critical * (Relax.A m + Relax.B m) = 0 ∧
+          0 < δ ∧
+            ContinuousOn z (Icc (1 - δ) 1) ∧
+              (∀ᵐ (t : ℝ) ∂Relax.μ,
+                  t ∈ Icc (1 - δ) 1 → Clock.Single (m t) ∧ Relax.Z m t = z t ∧ Relax.X m t = z t * |z t|) ∧
+                2 * z 1 ^ 4 = 3 * Relax.B m ∧
+                  Filter.Tendsto (fun t => (|z 1| - |z t|) / (1 - t) ^ (3 / 4)) (nhdsWithin 1 (Iio 1))
+                    (nhds (1 / (6 * Ritter.critical)))
+Impact.Ritter.cusp_interval : 12500 / 1863 ≤ 1 / (6 * Ritter.critical) ∧ 1 / (6 * Ritter.critical) < 67766 / 10000
+'Impact.Phase.bend_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.bend_future_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Patch.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Control.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Control.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Patch.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Tie.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.Tie.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.majority_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Phase.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.turning_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.continuous_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Phase.algebra {m : ℝ → Mix} {M c : ℝ} (hm : Relax.Schedule M m)
+  (hz : Relax.I m + threshold * (Relax.A m + Relax.B m) = 0) (ht : Choice.Turn (Relax.X m) c) :
+  ∃ p a b,
+    0 < p ∧
+      p < 1 ∧
+        0 < a ∧
+          0 < b ∧
+            p * a ^ 2 = (1 - p) * b ^ 2 ∧
+              Strict.future (Relax.X m) c = 2 * threshold * (a - b) * (a ^ 2 + b ^ 2) ∧
+                (a ^ 2 + b ^ 2 - 4 * a * b) * (a ^ 2 + b ^ 2) = 2 * a * b ∧
+                  (Choice.Peak (Relax.X m) c → Phase.tilt p a b) ∧ (Choice.Peak (-Relax.X m) c → Phase.tilt (1 - p) b a)
+Impact.Ritter.turning_profile {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m) (hb : 0 < Relax.B m)
+  (hz : Relax.I m + Ritter.critical * (Relax.A m + Relax.B m) = 0) :
+  (∃ c, Choice.Turn (Relax.X m) c) ∧
+    ∀ (c : ℝ),
+      Choice.Turn (Relax.X m) c →
+        ∃ r e,
+          0 < r ∧
+            0 < e ∧
+              Ioo (c - r) (c + r) ⊆ Ioc 0 1 ∧
+                ∀ᵐ (t : ℝ),
+                  t ∈ Ioo (c - r) (c + r) →
+                    (m t).buy.d + (m t).sell.d = 1 ∧
+                      e < (m t).buy.d ∧
+                        e < (m t).sell.d ∧
+                          0 < (m t).buy.z ∧
+                            0 < (m t).sell.z ∧
+                              (Choice.Peak (Relax.X m) c →
+                                  1 / 2 + √3 / 4 < (m t).buy.d ∧ (7 + 4 * √3) * (m t).buy.z ^ 2 < (m t).sell.z ^ 2) ∧
+                                (Choice.Peak (-Relax.X m) c →
+                                  1 / 2 + √3 / 4 < (m t).sell.d ∧ (7 + 4 * √3) * (m t).sell.z ^ 2 < (m t).buy.z ^ 2)
+Impact.Ritter.continuous_means {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m)
+  (hz : Relax.I m + Ritter.critical * (Relax.A m + Relax.B m) = 0) (f : ℝ → ℝ) :
+  f ∈ {Relax.X m, Relax.Z m} →
+    ContinuousOn (deriv (Strict.stock f)) (Ioo 0 1) ∧
+      f =ᶠ[ae Relax.μ] deriv (Strict.stock f) ∧ ∀ t ∈ Ioo 0 1, HasDerivAt (Strict.stock f) (deriv (Strict.stock f) t) t
+'Impact.Whole.poly_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.step_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.contract_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.dissipation_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.projected_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.test_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.optimal_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.variance_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Whole.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.variation_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.turning_stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.global_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.global_pair {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m) (hb : 0 < Relax.B m)
+  (hz : Relax.I m + Ritter.critical * (Relax.A m + Relax.B m) = 0) :
+  Relax.A m = Relax.B m ∧
+    Relax.B m < 3 / 4 ∧
+      (∀ t ∈ Ioc 0 1, Strict.future (Relax.X m) t ^ 2 < 0.613) ∧
+        ∀ᵐ (t : ℝ) ∂Relax.μ,
+          0 < (m t).buy.d →
+            0 < (m t).sell.d →
+              0 < (m t).buy.z →
+                0 < (m t).sell.z →
+                  (m t).buy.z ^ 2 + (m t).sell.z ^ 2 < 8 ∧
+                    (16 * (m t).buy.z ^ 2 < (m t).sell.z ^ 2 ∨ 16 * (m t).sell.z ^ 2 < (m t).buy.z ^ 2)
+Impact.Ritter.turning_stronger {m : ℝ → Mix} {M : ℝ} (hm : Relax.Schedule M m) (hb : 0 < Relax.B m)
+  (hz : Relax.I m + Ritter.critical * (Relax.A m + Relax.B m) = 0) :
+  (∃ c, Choice.Turn (Relax.X m) c) ∧
+    ∀ (c : ℝ),
+      Choice.Turn (Relax.X m) c →
+        ∃ r e,
+          0 < r ∧
+            0 < e ∧
+              Ioo (c - r) (c + r) ⊆ Ioc 0 1 ∧
+                ∀ᵐ (t : ℝ),
+                  t ∈ Ioo (c - r) (c + r) →
+                    (m t).buy.d + (m t).sell.d = 1 ∧
+                      e < (m t).buy.d ∧
+                        e < (m t).sell.d ∧
+                          0 < (m t).buy.z ∧
+                            0 < (m t).sell.z ∧
+                              (Choice.Peak (Relax.X m) c →
+                                  16 / 17 < (m t).buy.d ∧ 16 * (m t).buy.z ^ 2 < (m t).sell.z ^ 2) ∧
+                                (Choice.Peak (-Relax.X m) c →
+                                  16 / 17 < (m t).sell.d ∧ 16 * (m t).sell.z ^ 2 < (m t).buy.z ^ 2)
+Impact.Ritter.variation_required {v : ℝ → ℝ} {s : ℝ} (hv : FiniteRate.trips v) (hs : 245e-4 ≤ s)
+  (hc : Ritter.cost v s < 0) : Ritter.B v / √3 < √(∫ (t : ℝ) in 0..1, (|v t| - Ritter.B v) ^ 2)
+'Impact.Bins.floor_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.Pair.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.detected_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.End.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.End.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.End.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.Together.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.Site.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Bins.Blocks.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.near_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.critical_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.fee_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.word_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.critical_bins (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ δ,
+    0 < δ ∧
+      δ < 1 / 20000 ∧
+        (∀ (v : ℝ → ℝ),
+            FiniteRate.trips v →
+              ∀ (s : ℝ),
+                Ritter.critical - δ ≤ s →
+                  Ritter.cost v s < 0 → 0 < Bins.benchmark v ∧ Bins.Site v (Bins.benchmark v) N ε δ) ∧
+          (∀ (v : ℝ → ℝ),
+              FiniteRate.trips v →
+                ∀ (η σ : ℝ),
+                  0 < η →
+                    0 < σ →
+                      (Ritter.critical - δ) ^ 2 ≤ η * σ →
+                        triangle v + η * Ritter.A v + σ * Ritter.B v < 0 →
+                          0 < Bins.benchmark v ∧ Bins.Site v (Bins.benchmark v) N ε δ) ∧
+            ∀ (s : ℝ),
+              Ritter.critical - δ ≤ s →
+                s < Ritter.critical → ∃ v, Ritter.trip v ∧ Ritter.cost v s < 0 ∧ Bins.Site v (Bins.benchmark v) N ε δ
+Impact.Ritter.block_gap (M : ℕ) :
+  ∃ δ,
+    0 < δ ∧
+      δ < 1 / 20000 ∧
+        ∀ (v : ℝ → ℝ),
+          FiniteRate.trips v →
+            Bins.Blocks v M →
+              ¬v =ᶠ[ae Relax.μ] 0 →
+                -triangle v < 2 * (Ritter.critical - δ) * (√(Ritter.A v) * √(Ritter.B v)) ∧
+                  ∀ (s : ℝ), Ritter.critical - δ ≤ s → 0 < Ritter.cost v s
+'Impact.Rank.Slots.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Radial.full_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Guard.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Guard.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Bounds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Slope.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.tail_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.bridge_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.code_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Supports.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Supports.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Fields.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.spend_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.funded_all' depends on axioms: [propext]
+'Impact.Gap.Panels.Run.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.windows' depends on axioms: [propext]
+'Impact.Sheets.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.ordered_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.bump_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.square_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.dyad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.exit_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.two_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.edge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.short_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.long_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.choose_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.cluster_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.GapBound.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.mesh_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.sharp_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.polish_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.missing_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rate.fee_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_fee_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.finite_block_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.block_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.forced_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.block_rate :
+  ∃ c,
+    0 < c ∧
+      ∀ (M : ℕ),
+        0 < M →
+          c / ↑M ^ (3 / 4) ≤ Ritter.critical - Ritter.blockFee M ∧
+            Ritter.critical - Ritter.blockFee M ≤ 11 / ↑M ^ (3 / 4)
+Impact.Ritter.forced_words :
+  ∃ c,
+    0 < c ∧
+      ∀ (M : ℕ),
+        0 < M →
+          ∀ (v : ℝ → ℝ),
+            FiniteRate.trips v →
+              -triangle v > 2 * (Ritter.critical - c / ↑M ^ (3 / 4)) * (√(Ritter.A v) * √(Ritter.B v)) →
+                Bins.Patterns v M
+'Impact.Fine.flow_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fine.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fine.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fine.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Fine.continuous_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.refined_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Ritter.refined_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Impact.Ritter.refined_enclosure : 2459460426199 / 100000000000000 < Ritter.critical ∧ Ritter.critical ≤ 2484 / 100000
+Impact.Ritter.refined_margin :
+  Ritter.trip Fine.path ∧ Ritter.cost Fine.path (1229730213 / 50000000000) < -(6 / 10000000000000)
+Impact.Rank.Plan.complete {L : List Rank.Plane} {a : Rank.Plan} {x y e : ℝ} (hc : Rank.Plan.whole L a = true)
+  (hp : ∀ d ∈ L, d.paid (↑Rank.scale * x) (↑Rank.scale * y) (↑Rank.scale ^ 2 * e))
+  (ht : Rank.Exterior x y → e < x ^ 2 + y ^ 2 → x ^ 2 + y ^ 2 ≤ (x ^ 2 + y ^ 2 + e) / 2) : x ^ 2 + y ^ 2 ≤ e
+Impact.Ritter.one_fortieth {v : ℝ → ℝ} (hv : FiniteRate.trips v) (hn : ¬v =ᶠ[ae Relax.μ] 0) : 0 < Ritter.cost v (1 / 40)
+Impact.Ritter.reserve40 {v : ℝ → ℝ} (hv : FiniteRate.trips v) :
+  (Ritter.A v + Ritter.B v) / 6250 ≤ Ritter.cost v (1 / 40)
+'Impact.Ritter.reserve40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.Plan.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.checked' depends on axioms: [propext]
+'Impact.Ritter.one_fortieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.word_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.lookup_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.Row.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.floor_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.link_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.row_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.MatrixData.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Rank.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.missed_of_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.Tile.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Cone.joined_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.applies' does not depend on any axioms
+'Impact.Sheets.C0.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.C0.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ca.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Ca.applies' does not depend on any axioms
+'Impact.Sheets.Ca.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ca.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ca.windows' depends on axioms: [propext]
+'Impact.Sheets.Cb.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cb.applies' does not depend on any axioms
+'Impact.Sheets.Cb.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cb.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cb.windows' depends on axioms: [propext]
+'Impact.Sheets.Cc.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cc.applies' does not depend on any axioms
+'Impact.Sheets.Cc.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cc.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cc.windows' depends on axioms: [propext]
+'Impact.Sheets.Cd.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cd.applies' does not depend on any axioms
+'Impact.Sheets.Cd.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cd.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cd.windows' depends on axioms: [propext]
+'Impact.Sheets.Ce.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Ce.applies' does not depend on any axioms
+'Impact.Sheets.Ce.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ce.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ce.windows' depends on axioms: [propext]
+'Impact.Sheets.Cf.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cf.applies' does not depend on any axioms
+'Impact.Sheets.Cf.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cf.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cf.windows' depends on axioms: [propext]
+'Impact.Sheets.Ch.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Ch.applies' does not depend on any axioms
+'Impact.Sheets.Ch.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ch.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ch.windows' depends on axioms: [propext]
+'Impact.Sheets.Ci.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Ci.applies' does not depend on any axioms
+'Impact.Sheets.Ci.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ci.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ci.windows' depends on axioms: [propext]
+'Impact.Sheets.Cj.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cj.applies' does not depend on any axioms
+'Impact.Sheets.Cj.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cj.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cj.windows' depends on axioms: [propext]
+'Impact.Sheets.Ck.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Ck.applies' does not depend on any axioms
+'Impact.Sheets.Ck.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ck.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Ck.windows' depends on axioms: [propext]
+'Impact.Sheets.Cl.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cl.applies' does not depend on any axioms
+'Impact.Sheets.Cl.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cl.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cl.windows' depends on axioms: [propext]
+'Impact.Sheets.Cm.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cm.applies' does not depend on any axioms
+'Impact.Sheets.Cm.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cm.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cm.windows' depends on axioms: [propext]
+'Impact.Sheets.Cn.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Cn.applies' does not depend on any axioms
+'Impact.Sheets.Cn.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cn.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Cn.windows' depends on axioms: [propext]
+'Impact.Sheets.Co.pos' depends on axioms: [propext, Quot.sound]
+'Impact.Sheets.Co.applies' does not depend on any axioms
+'Impact.Sheets.Co.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Co.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Impact.Sheets.Co.windows' depends on axioms: [propext]
+'Impact.Sheets.C0.assured_append' depends on axioms: [propext]
+'Impact.Sheets.C0.caps_append' depends on axioms: [propext]
+Elapsed 4:35.68, maximum resident size 4150080 KB, exit code 0

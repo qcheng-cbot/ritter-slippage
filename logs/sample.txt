@@ -1,0 +1,6 @@
+$ python3 -Bu checks/sample.py
+short at s=3/125, 2000 repetitions per cell, net volume 0.
+  Exact samples passed. Guaranteed cost < -3/1250000.
+fine at s=6148603/250000000, 1000000000000 repetitions per cell, net volume 0.
+  Exact samples passed. Guaranteed cost < -1/625000000000.
+Elapsed 0:00.57, maximum resident size 14472 KB, exit code 0

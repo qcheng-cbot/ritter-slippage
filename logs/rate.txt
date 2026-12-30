@@ -1,0 +1,3 @@
+$ python3 -Bu checks/rate.py
+All switching-rate checks passed.
+Elapsed 0:00.90, maximum resident size 11648 KB, exit code 0
