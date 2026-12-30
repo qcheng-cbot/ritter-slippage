@@ -1,0 +1,88 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+First seven modules for the exact result
+✔ [2619/2625] Built Slippage.Model (7.8s)
+✔ [2620/2625] Built Slippage.Projection (8.0s)
+✔ [2621/2625] Built Slippage.Descent (10s)
+✔ [2622/2625] Built Slippage.Scores (13s)
+✔ [2623/2625] Built Slippage.Series (7.3s)
+✔ [2624/2625] Built Slippage.Trade (5.6s)
+ℹ [2625/2625] Built Slippage.Exact (14s)
+info: Slippage/Exact.lean:328:0: 'slippage_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:329:0: 'slippage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:330:0: 'slippage_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:331:0: 'slippage_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:332:0: 'Impact.Ritter.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:333:0: 'Impact.Ritter.xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:334:0: 'Impact.Ritter.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:335:0: 'Impact.Ritter.strict_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:336:0: 'Impact.Ritter.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:337:0: 'Impact.Ritter.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2625 jobs).
+Elapsed 1:09.08, maximum resident size 2895308 KB, exit code 0
+Finish all twelve, replay all project declarations and check arithmetic
+ℹ [2625/2631] Replayed Slippage.Exact
+info: Slippage/Exact.lean:328:0: 'slippage_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:329:0: 'slippage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:330:0: 'slippage_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:331:0: 'slippage_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:332:0: 'Impact.Ritter.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:333:0: 'Impact.Ritter.xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:334:0: 'Impact.Ritter.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:335:0: 'Impact.Ritter.strict_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:336:0: 'Impact.Ritter.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage/Exact.lean:337:0: 'Impact.Ritter.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2626/2631] Built Slippage.Inverse (6.6s)
+✔ [2627/2631] Built Slippage.Cubics (6.2s)
+✔ [2628/2631] Built Slippage.Signs (25s)
+✔ [2629/2631] Built Slippage.Upper (3.8s)
+ℹ [2630/2631] Built Slippage (6.5s)
+info: Slippage.lean:301:0: 'Impact.Light.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage.lean:302:0: 'Impact.Light.all_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slippage.lean:303:0: 'slippage_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2631 jobs).
+MODULE Slippage.Model 182
+MODULE Slippage.Projection 162
+MODULE Slippage.Descent 45
+MODULE Slippage.Scores 200
+SKIP Impact.Numeric.Scan.funcs._unsafe_rec
+SKIP Impact.Numeric.Scan.rangeLoop._unsafe_rec
+MODULE Slippage.Series 63
+SKIP Impact.Series.partialValue._unsafe_rec
+MODULE Slippage.Trade 231
+SKIP Impact.Cert.dot._unsafe_rec
+SKIP Impact.Cert.sequence._unsafe_rec
+SKIP Impact.Cert.rows._unsafe_rec
+SKIP Impact.Cert.edge._unsafe_rec
+MODULE Slippage.Exact 58
+MODULE Slippage.Inverse 101
+SKIP Impact.Gap.coeff._unsafe_rec
+MODULE Slippage.Cubics 80
+MODULE Slippage.Signs 93
+MODULE Slippage.Upper 36
+MODULE Slippage 25
+TOTAL 12 1276 891 8
+Replay successful.
+Net volume 0. Table score in (0.024528378679, 0.024528378680).
+Both rational enclosures and 272 strict Bernstein tests passed.
+Elapsed 1:00.34, maximum resident size 4108856 KB, exit code 0
+memory.peak
+2286161920
+memory.high
+5368709120
+memory.max
+6442450944
+memory.swap.max
+0
+memory.swap.peak
+0
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.max
+100000 100000
