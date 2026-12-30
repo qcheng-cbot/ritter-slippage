@@ -1,0 +1,122 @@
+import Impact.Sheets.C0.Axes
+import Impact.Rank.Book
+namespace Impact.Sheets.C0
+open Rank
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem cell224 : Checked axes pt224 pt225 :=
+  checked_ok axes pt224 pt225 gate224 (by decide +kernel)
+theorem cell225 : Checked axes pt225 pt226 :=
+  checked_ok axes pt225 pt226 gate225 (by decide +kernel)
+theorem cell226 : Checked axes pt226 pt227 :=
+  checked_ok axes pt226 pt227 gate226 (by decide +kernel)
+theorem cell227 : Checked axes pt227 pt228 :=
+  checked_ok axes pt227 pt228 gate227 (by decide +kernel)
+theorem cell228 : Checked axes pt228 pt229 :=
+  checked_ok axes pt228 pt229 gate228 (by decide +kernel)
+theorem cell229 : Checked axes pt229 pt230 :=
+  checked_ok axes pt229 pt230 gate229 (by decide +kernel)
+theorem cell230 : Checked axes pt230 pt231 :=
+  checked_ok axes pt230 pt231 gate230 (by decide +kernel)
+theorem cell231 : Checked axes pt231 pt232 :=
+  checked_ok axes pt231 pt232 gate231 (by decide +kernel)
+theorem cell232 : Checked axes pt232 pt233 :=
+  checked_ok axes pt232 pt233 gate232 (by decide +kernel)
+theorem cell233 : Checked axes pt233 pt234 :=
+  checked_ok axes pt233 pt234 gate233 (by decide +kernel)
+theorem cell234 : Checked axes pt234 pt235 :=
+  checked_ok axes pt234 pt235 gate234 (by decide +kernel)
+theorem cell235 : Checked axes pt235 pt236 :=
+  checked_ok axes pt235 pt236 gate235 (by decide +kernel)
+theorem cell236 : Checked axes pt236 pt237 :=
+  checked_ok axes pt236 pt237 gate236 (by decide +kernel)
+theorem cell237 : Checked axes pt237 pt238 :=
+  checked_ok axes pt237 pt238 gate237 (by decide +kernel)
+theorem cell238 : Checked axes pt238 pt239 :=
+  checked_ok axes pt238 pt239 gate238 (by decide +kernel)
+theorem cell239 : Checked axes pt239 pt240 :=
+  checked_ok axes pt239 pt240 gate239 (by decide +kernel)
+theorem cell240 : Checked axes pt240 pt241 :=
+  checked_ok axes pt240 pt241 gate240 (by decide +kernel)
+theorem cell241 : Checked axes pt241 pt242 :=
+  checked_ok axes pt241 pt242 gate241 (by decide +kernel)
+theorem cell242 : Checked axes pt242 pt243 :=
+  checked_ok axes pt242 pt243 gate242 (by decide +kernel)
+theorem cell243 : Checked axes pt243 pt244 :=
+  checked_ok axes pt243 pt244 gate243 (by decide +kernel)
+theorem cell244 : Checked axes pt244 pt245 :=
+  checked_ok axes pt244 pt245 gate244 (by decide +kernel)
+theorem cell245 : Checked axes pt245 pt246 :=
+  checked_ok axes pt245 pt246 gate245 (by decide +kernel)
+theorem cell246 : Checked axes pt246 pt247 :=
+  checked_ok axes pt246 pt247 gate246 (by decide +kernel)
+theorem cell247 : Checked axes pt247 pt248 :=
+  checked_ok axes pt247 pt248 gate247 (by decide +kernel)
+theorem cell248 : Checked axes pt248 pt249 :=
+  checked_ok axes pt248 pt249 gate248 (by decide +kernel)
+theorem cell249 : Checked axes pt249 pt250 :=
+  checked_ok axes pt249 pt250 gate249 (by decide +kernel)
+theorem cell250 : Checked axes pt250 pt251 :=
+  checked_ok axes pt250 pt251 gate250 (by decide +kernel)
+theorem cell251 : Checked axes pt251 pt252 :=
+  checked_ok axes pt251 pt252 gate251 (by decide +kernel)
+theorem cell252 : Checked axes pt252 pt253 :=
+  checked_ok axes pt252 pt253 gate252 (by decide +kernel)
+theorem cell253 : Checked axes pt253 pt254 :=
+  checked_ok axes pt253 pt254 gate253 (by decide +kernel)
+theorem cell254 : Checked axes pt254 pt255 :=
+  checked_ok axes pt254 pt255 gate254 (by decide +kernel)
+theorem cell255 : Checked axes pt255 pt256 :=
+  checked_ok axes pt255 pt256 gate255 (by decide +kernel)
+theorem cell256 : Checked axes pt256 pt257 :=
+  checked_ok axes pt256 pt257 gate256 (by decide +kernel)
+theorem cell257 : Checked axes pt257 pt258 :=
+  checked_ok axes pt257 pt258 gate257 (by decide +kernel)
+theorem cell258 : Checked axes pt258 pt259 :=
+  checked_ok axes pt258 pt259 gate258 (by decide +kernel)
+theorem cell259 : Checked axes pt259 pt260 :=
+  checked_ok axes pt259 pt260 gate259 (by decide +kernel)
+theorem cell260 : Checked axes pt260 pt261 :=
+  checked_ok axes pt260 pt261 gate260 (by decide +kernel)
+theorem cell261 : Checked axes pt261 pt262 :=
+  checked_ok axes pt261 pt262 gate261 (by decide +kernel)
+theorem cell262 : Checked axes pt262 pt263 :=
+  checked_ok axes pt262 pt263 gate262 (by decide +kernel)
+theorem cell263 : Checked axes pt263 pt264 :=
+  checked_ok axes pt263 pt264 gate263 (by decide +kernel)
+theorem cell264 : Checked axes pt264 pt265 :=
+  checked_ok axes pt264 pt265 gate264 (by decide +kernel)
+theorem cell265 : Checked axes pt265 pt266 :=
+  checked_ok axes pt265 pt266 gate265 (by decide +kernel)
+theorem cell266 : Checked axes pt266 pt267 :=
+  checked_ok axes pt266 pt267 gate266 (by decide +kernel)
+theorem cell267 : Checked axes pt267 pt268 :=
+  checked_ok axes pt267 pt268 gate267 (by decide +kernel)
+theorem cell268 : Checked axes pt268 pt269 :=
+  checked_ok axes pt268 pt269 gate268 (by decide +kernel)
+theorem cell269 : Checked axes pt269 pt270 :=
+  checked_ok axes pt269 pt270 gate269 (by decide +kernel)
+theorem cell270 : Checked axes pt270 pt271 :=
+  checked_ok axes pt270 pt271 gate270 (by decide +kernel)
+theorem cell271 : Checked axes pt271 pt272 :=
+  checked_ok axes pt271 pt272 gate271 (by decide +kernel)
+theorem cell272 : Checked axes pt272 pt273 :=
+  checked_ok axes pt272 pt273 gate272 (by decide +kernel)
+theorem cell273 : Checked axes pt273 pt274 :=
+  checked_ok axes pt273 pt274 gate273 (by decide +kernel)
+theorem cell274 : Checked axes pt274 pt275 :=
+  checked_ok axes pt274 pt275 gate274 (by decide +kernel)
+theorem cell275 : Checked axes pt275 pt276 :=
+  checked_ok axes pt275 pt276 gate275 (by decide +kernel)
+theorem cell276 : Checked axes pt276 pt277 :=
+  checked_ok axes pt276 pt277 gate276 (by decide +kernel)
+theorem cell277 : Checked axes pt277 pt278 :=
+  checked_ok axes pt277 pt278 gate277 (by decide +kernel)
+theorem cell278 : Checked axes pt278 pt279 :=
+  checked_ok axes pt278 pt279 gate278 (by decide +kernel)
+theorem cell279 : Checked axes pt279 pt280 :=
+  checked_ok axes pt279 pt280 gate279 (by decide +kernel)
+
+end Impact.Sheets.C0
